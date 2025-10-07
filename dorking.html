@@ -36,6 +36,12 @@
             border-color: #6366f1; /* indigo-500 */
             box-shadow: 0 0 0 2px #4f46e5; /* indigo-600 */
         }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary {
+            list-style: none;
+        }
     </style>
 </head>
 <body class="bg-gray-900 text-gray-200">
@@ -51,342 +57,224 @@
 
         <main class="space-y-12">
 
-            <!-- Categoría: Operadores Fundamentales -->
+            <!-- Categoría: Operadores Fundamentales (Desplegable) -->
             <section>
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">🎯 Operadores Fundamentales</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Card: "frase exacta" -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>"frase exacta"</code> 💬</h3>
-                        <p class="text-gray-400 mb-4">Busca la secuencia de palabras exacta. Indispensable para encontrar nombres, citas o errores específicos.</p>
-                        <p class="font-semibold text-indigo-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Identificar la fuga de un mensaje de error específico de una aplicación web: `"SQL syntax error near"`</p>
-                        <div class="generator">
-                            <input type="text" id="exact-phrase" class="w-full p-2 rounded input-field" placeholder="Ej: informe de auditoría 2024">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('exact-phrase', 'quotes', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('exact-phrase', 'quotes')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                <h2 class="text-3xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">🎯 Operadores Fundamentales (Básicos)</h2>
+                <div class="space-y-4">
+                    <!-- Desplegable: "frase exacta" -->
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center">
+                            <span><code>"frase exacta"</code> 💬</span>
+                            <svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Piense en esto como buscar una cláusula contractual o una cita textual de una declaración. No busca palabras sueltas, sino la frase exacta, en el mismo orden. Es la herramienta para encontrar una aguja en un pajar cuando sabe exactamente qué forma tiene la aguja.</p>
+                            <p class="font-semibold text-indigo-300">Ejemplo de Caso Real:</p>
+                            <p class="text-sm text-gray-400 mb-4">En una investigación de *due diligence*, necesita encontrar cualquier mención pública de un "acuerdo de confidencialidad" asociado a una empresa específica. Buscar `"acuerdo de confidencialidad" Acme Corp` le dará resultados precisos.</p>
+                            <div class="generator">
+                                <input type="text" id="exact-phrase" class="w-full p-2 rounded input-field" placeholder="Ej: informe de auditoría 2024">
+                                <div class="flex space-x-2 mt-3">
+                                    <button onclick="copyDork('exact-phrase', 'quotes', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
+                                    <button onclick="searchDork('exact-phrase', 'quotes')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
-                    <!-- Card: - (excluir) -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>- (excluir)</code> ⛔</h3>
-                        <p class="text-gray-400 mb-4">Elimina resultados que contengan un término. Perfecto para limpiar el "ruido" en las búsquedas.</p>
-                        <p class="font-semibold text-indigo-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Buscar sobre la vulnerabilidad "Jaguar" pero excluyendo resultados sobre el automóvil: `vulnerabilidad jaguar -coche -auto`</p>
-                        <div class="generator">
-                            <input type="text" id="exclude-term" class="w-full p-2 rounded input-field" placeholder="Ej: vulnerabilidad jaguar -auto">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('exclude-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('exclude-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                    <!-- Desplegable: - (excluir) -->
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center">
+                            <span><code>- (excluir)</code> ⛔</span>
+                            <svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Es el equivalente a decirle a su asistente: "Búscame jurisprudencia sobre 'arrendamiento', pero ignora todo lo que mencione 'financiero'". Le permite acotar la búsqueda y eliminar "ruido" o precedentes irrelevantes para su caso.</p>
+                            <p class="font-semibold text-indigo-300">Ejemplo de Caso Real:</p>
+                            <p class="text-sm text-gray-400 mb-4">Investigando a una persona llamada "Ricardo Palma", pero quiere evitar al escritor. La búsqueda `Ricardo Palma -escritor -tradiciones` filtrará los resultados no deseados.</p>
+                            <div class="generator">
+                                <input type="text" id="exclude-term" class="w-full p-2 rounded input-field" placeholder="Ej: vulnerabilidad jaguar -auto">
+                                <div class="flex space-x-2 mt-3">
+                                    <button onclick="copyDork('exclude-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
+                                    <button onclick="searchDork('exclude-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
                     
-                    <!-- Card: * (comodín) -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>* (comodín)</code> ✨</h3>
-                        <p class="text-gray-400 mb-4">Actúa como un comodín para cualquier palabra. Genial para completar frases o encontrar variaciones.</p>
-                        <p class="font-semibold text-indigo-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Descubrir diferentes tipos de archivos de configuración expuestos: `"configuración para * en producción"`</p>
-                        <div class="generator">
-                            <input type="text" id="wildcard-term" class="w-full p-2 rounded input-field" placeholder="Ej: el * es la clave">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('wildcard-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('wildcard-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                    <!-- Desplegable: * (comodín) -->
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center">
+                            <span><code>* (comodín)</code> ✨</span>
+                            <svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Imagine que busca un formulario o un modelo de contrato, pero no sabe una de las partes. El `*` es un espacio en blanco que Google rellena. Es útil para encontrar variaciones de un documento o frase.</p>
+                            <p class="font-semibold text-indigo-300">Ejemplo de Caso Real:</p>
+                            <p class="text-sm text-gray-400 mb-4">Necesita encontrar modelos de cartas notariales. Buscar `"carta notarial por *"` le mostrará ejemplos de cartas por deudas, por incumplimiento, etc.</p>
+                            <div class="generator">
+                                <input type="text" id="wildcard-term" class="w-full p-2 rounded input-field" placeholder="Ej: el * es la clave">
+                                <div class="flex space-x-2 mt-3">
+                                    <button onclick="copyDork('wildcard-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
+                                    <button onclick="searchDork('wildcard-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
                     
-                    <!-- Card: OR | -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>OR |</code> 🆚</h3>
-                        <p class="text-gray-400 mb-4">Busca resultados con un término u otro. Amplía el alcance de la búsqueda.</p>
-                        <p class="font-semibold text-indigo-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Buscar reportes en inglés o español: `intitle:"security report" OR intitle:"reporte de seguridad"`</p>
-                        <div class="generator">
-                            <input type="text" id="or-term" class="w-full p-2 rounded input-field" placeholder="Ej: admin OR administrador">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('or-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('or-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                    <!-- Desplegable: OR | -->
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center">
+                            <span><code>OR |</code> 🆚</span>
+                            <svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Le permite buscar sinónimos o términos relacionados simultáneamente. Es como buscar "demanda" O "denuncia" en una base de datos para asegurarse de cubrir ambas figuras legales.</p>
+                            <p class="font-semibold text-indigo-300">Ejemplo de Caso Real:</p>
+                            <p class="text-sm text-gray-400 mb-4">Investigando una fusión empresarial, puede buscar `"acuerdo de fusión" OR "merger agreement"` para encontrar documentos tanto en español como en inglés.</p>
+                            <div class="generator">
+                                <input type="text" id="or-term" class="w-full p-2 rounded input-field" placeholder="Ej: admin OR administrador">
+                                <div class="flex space-x-2 mt-3">
+                                    <button onclick="copyDork('or-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
+                                    <button onclick="searchDork('or-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
 
-                    <!-- Card: () -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>()</code> 🧠</h3>
-                        <p class="text-gray-400 mb-4">Agrupa operadores para crear consultas complejas y controlar el orden lógico.</p>
-                        <p class="font-semibold text-indigo-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Encontrar PDFs sobre phishing o malware en sitios .gob: `(phishing OR malware) filetype:pdf site:gob.pe`</p>
-                        <div class="generator">
-                            <input type="text" id="group-term" class="w-full p-2 rounded input-field" placeholder="Ej: (user OR admin) filetype:log">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('group-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('group-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                    <!-- Desplegable: () -->
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center">
+                            <span><code>()</code> 🧠</span>
+                            <svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Los paréntesis funcionan igual que en una argumentación lógica o matemática: agrupan términos para establecer un orden de prioridad. Permiten construir "teorías del caso" de búsqueda muy complejas y precisas.</p>
+                            <p class="font-semibold text-indigo-300">Ejemplo de Caso Real:</p>
+                            <p class="text-sm text-gray-400 mb-4">Buscar casos de divorcio o separación que involucren bienes mancomunados: `(divorcio OR separación) AND "bienes mancomunados"`.</p>
+                            <div class="generator">
+                                <input type="text" id="group-term" class="w-full p-2 rounded input-field" placeholder="Ej: (user OR admin) filetype:log">
+                                <div class="flex space-x-2 mt-3">
+                                    <button onclick="copyDork('group-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
+                                    <button onclick="searchDork('group-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </section>
 
             <!-- Categoría: De Ubicación del Término -->
             <section>
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-cyan-500 pl-4">📍 De Ubicación del Término</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Card: intitle: -->
-                     <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>intitle:</code> ✒️</h3>
-                        <p class="text-gray-400 mb-4">Busca solo en el título de la página. Extremadamente útil para encontrar directorios o paneles específicos.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Encontrar listados de directorios web que a menudo no deberían ser públicos: `intitle:"index of /backup"`</p>
-                        <div class="generator">
-                            <input type="text" id="intitle-term" class="w-full p-2 rounded input-field" placeholder="Ej: admin login">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('intitle-term', 'intitle:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('intitle-term', 'intitle:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                <h2 class="text-3xl font-bold mb-6 border-l-4 border-cyan-500 pl-4">📍 De Ubicación del Término (Avanzados)</h2>
+                <div class="space-y-4">
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>intitle:</code> / <code>allintitle:</code> ✒️</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Esto es como buscar un documento por su título o carátula. `intitle:` busca que al menos una palabra esté en el título, mientras `allintitle:` exige que todas estén. Es la forma más directa de encontrar un documento si conoce su nombre, como "Acta de Directorio" o "Informe Pericial".</p>
+                            <p class="font-semibold text-cyan-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Encontrar actas de directorio que se hayan hecho públicas: `allintitle:"acta de directorio" "empresa XYZ"`</p>
+                            <input type="text" id="intitle-term" class="w-full p-2 rounded input-field" placeholder="intitle: admin login"><div class="flex space-x-2 mt-3"><button onclick="copyDork('intitle-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('intitle-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-                    <!-- Card: allintitle: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>allintitle:</code> ✒️✒️</h3>
-                        <p class="text-gray-400 mb-4">Asegura que TODAS las palabras especificadas estén en el título de la página.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Buscar paneles de administración de login de forma muy específica: `allintitle:admin login panel`</p>
-                        <div class="generator">
-                            <input type="text" id="allintitle-term" class="w-full p-2 rounded input-field" placeholder="Ej: admin panel login">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('allintitle-term', 'allintitle:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('allintitle-term', 'allintitle:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>inurl:</code> / <code>allinurl:</code> 🔗</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> La URL es la "dirección" de un archivo en internet. Buscar en la URL es como fijarse en el nombre de la calle o el número del edificio. Una URL que contiene `/privado/`, `/confidencial/` o `/admin/` es una pista enorme: es como encontrar una puerta con un cartel de "Acceso Restringido" que alguien olvidó cerrar con llave.</p>
+                            <p class="font-semibold text-cyan-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Detectar posibles portales de administración expuestos de una empresa: `inurl:admin site:empresa-objetivo.com`</p>
+                            <input type="text" id="inurl-term" class="w-full p-2 rounded input-field" placeholder="inurl: /admin/login.php"><div class="flex space-x-2 mt-3"><button onclick="copyDork('inurl-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('inurl-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-                     <!-- Card: inurl: -->
-                     <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>inurl:</code> 🔗</h3>
-                        <p class="text-gray-400 mb-4">Busca dentro de la URL. Clave para localizar páginas de inicio de sesión, archivos de configuración o APIs.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Localizar páginas de reseteo de contraseña que podrían revelar información: `inurl:reset_password.php`</p>
-                        <div class="generator">
-                            <input type="text" id="inurl-term" class="w-full p-2 rounded input-field" placeholder="Ej: /admin/login.php">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('inurl-term', 'inurl:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('inurl-term', 'inurl:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>intext:</code> / <code>allintext:</code> 📄</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Es el equivalente a hacer una búsqueda de texto completo en un expediente de miles de páginas. No le importa el título ni la dirección, va directo al contenido. Es la herramienta para encontrar una mención específica de un nombre, un DNI o un dato clave que podría estar enterrado en el cuerpo de un documento.</p>
+                            <p class="font-semibold text-cyan-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Buscar si el número de RUC de una empresa aparece en algún documento público que contenga la palabra "confidencial": `intext:"20100047218" intext:"confidencial"`</p>
+                            <input type="text" id="intext-term" class="w-full p-2 rounded input-field" placeholder="intext: confidencial"><div class="flex space-x-2 mt-3"><button onclick="copyDork('intext-term', 'asis', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('intext-term', 'asis')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-                    <!-- Card: allinurl: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>allinurl:</code> 🔗🔗</h3>
-                        <p class="text-gray-400 mb-4">Asegura que TODAS las palabras especificadas estén en la URL.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Buscar archivos de contraseñas en directorios específicos: `allinurl:etc/passwd`</p>
-                        <div class="generator">
-                            <input type="text" id="allinurl-term" class="w-full p-2 rounded input-field" placeholder="Ej: admin login">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('allinurl-term', 'allinurl:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('allinurl-term', 'allinurl:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>inanchor:</code> ⚓</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> El "texto ancla" es cómo otras personas describen un enlace. Esto es como investigar la reputación de alguien. No busca lo que un documento dice de sí mismo, sino cómo otros se refieren a él. Revela el contexto y la percepción externa.</p>
+                            <p class="font-semibold text-cyan-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Descubrir qué páginas son enlazadas con la descripción "descargar reporte confidencial": `inanchor:"descargar reporte confidencial"`</p>
+                            <input type="text" id="inanchor-term" class="w-full p-2 rounded input-field" placeholder="Ej: click aquí"><div class="flex space-x-2 mt-3"><button onclick="copyDork('inanchor-term', 'inanchor:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('inanchor-term', 'inanchor:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-                     <!-- Card: intext: -->
-                     <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>intext:</code> 📄</h3>
-                        <p class="text-gray-400 mb-4">Busca en el contenido del cuerpo de la página, ignorando título y URL. Ideal para encontrar texto específico en documentos.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Buscar claves privadas de SSH expuestas accidentalmente: `intext:"BEGIN RSA PRIVATE KEY"`</p>
-                        <div class="generator">
-                            <input type="text" id="intext-term" class="w-full p-2 rounded input-field" placeholder="Ej: confidencial">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('intext-term', 'intext:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('intext-term', 'intext:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Card: allintext: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>allintext:</code> 📄📄</h3>
-                        <p class="text-gray-400 mb-4">Asegura que TODAS las palabras especificadas estén en el cuerpo de la página.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Localizar páginas que contengan explícitamente usuario y contraseña: `allintext:"username" "password" "login"`</p>
-                        <div class="generator">
-                            <input type="text" id="allintext-term" class="w-full p-2 rounded input-field" placeholder="Ej: username password">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('allintext-term', 'allintext:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('allintext-term', 'allintext:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
-                        </div>
-                    </div>
-                     <!-- Card: inanchor: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>inanchor:</code> ⚓</h3>
-                        <p class="text-gray-400 mb-4">Busca en el texto ancla de los enlaces. Útil para encontrar cómo se enlaza a ciertas páginas.</p>
-                        <p class="font-semibold text-cyan-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Descubrir páginas a las que se hace referencia como "acceso de administrador": `inanchor:"admin access"`</p>
-                        <div class="generator">
-                            <input type="text" id="inanchor-term" class="w-full p-2 rounded input-field" placeholder="Ej: click aquí">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('inanchor-term', 'inanchor:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('inanchor-term', 'inanchor:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </section>
             
             <!-- Categoría: Filtrado de Dominio y Archivos -->
             <section>
                 <h2 class="text-3xl font-bold mb-6 border-l-4 border-emerald-500 pl-4">📂 Filtrado de Dominio y Archivos</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Card: site: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>site:</code> 🌐</h3>
-                        <p class="text-gray-400 mb-4">Limita la búsqueda a un único sitio web o dominio. Es la base para cualquier auditoría de seguridad focalizada.</p>
-                        <p class="font-semibold text-emerald-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Buscar archivos de logs públicos dentro de un dominio específico: `site:empresa-objetivo.com filetype:log`</p>
-                        <div class="generator">
-                            <input type="text" id="site-term" class="w-full p-2 rounded input-field" placeholder="Ej: gob.pe">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('site-term', 'site:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('site-term', 'site:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                <div class="space-y-4">
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>site:</code> 🌐</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Este operador define la "jurisdicción" de su búsqueda. Le dice a Google que solo busque dentro de un sitio web específico. `site:congreso.gob.pe` es como buscar únicamente dentro del archivo del Congreso, ignorando todo lo demás.</p>
+                            <p class="font-semibold text-emerald-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Auditar qué información sensible de sus clientes está públicamente visible en su propio sitio web: `site:miestudiojuridico.com "datos de cliente"`</p>
+                            <input type="text" id="site-term" class="w-full p-2 rounded input-field" placeholder="Ej: gob.pe"><div class="flex space-x-2 mt-3"><button onclick="copyDork('site-term', 'site:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('site-term', 'site:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-
-                    <!-- Card: filetype: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>filetype:</code> 💾</h3>
-                        <p class="text-gray-400 mb-4">Busca tipos de archivo específicos (pdf, xlsx, docx, sql, env, log, etc.). Una mina de oro para encontrar documentos sensibles.</p>
-                        <p class="font-semibold text-emerald-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Encontrar volcados de bases de datos SQL indexados públicamente: `filetype:sql "SQL DUMP" "password"`</p>
-                        <div class="generator">
-                            <input type="text" id="filetype-term" class="w-full p-2 rounded input-field" placeholder="Ej: pdf">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('filetype-term', 'filetype:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('filetype-term', 'filetype:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>filetype:</code> 💾</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Con esto, usted le pide a la evidencia que se presente en un formato específico. `filetype:pdf` solo le mostrará archivos PDF, `filetype:xlsx` hojas de cálculo. Es crucial para encontrar tipos de documentos que suelen contener datos estructurados o sensibles, como listas de clientes o balances financieros.</p>
+                            <p class="font-semibold text-emerald-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Encontrar listas de precios o de personal de una empresa competidora que se hayan publicado accidentalmente: `site:empresa-competidora.com filetype:xlsx "lista de"`</p>
+                            <input type="text" id="filetype-term" class="w-full p-2 rounded input-field" placeholder="Ej: pdf"><div class="flex space-x-2 mt-3"><button onclick="copyDork('filetype-term', 'filetype:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('filetype-term', 'filetype:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-                    
-                    <!-- Card: related: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>related:</code> ↔️</h3>
-                        <p class="text-gray-400 mb-4">Encuentra sitios web similares o relacionados con un dominio específico.</p>
-                        <p class="font-semibold text-emerald-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Investigar competidores o sitios similares a uno de interés: `related:microsoft.com`</p>
-                        <div class="generator">
-                            <input type="text" id="related-term" class="w-full p-2 rounded input-field" placeholder="Ej: google.com">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('related-term', 'related:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('related-term', 'related:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>related:</code> ↔️</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Esta herramienta le ayuda a mapear el "entorno" de una entidad. Es como preguntar por todas las empresas o personas asociadas a un nombre. Útil para análisis de competencia, identificación de conflictos de interés o para entender la estructura de un grupo empresarial.</p>
+                            <p class="font-semibold text-emerald-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Antes de una negociación, investigar qué otras empresas son consideradas competidoras directas de la contraparte: `related:empresa-contraparte.com`</p>
+                            <input type="text" id="related-term" class="w-full p-2 rounded input-field" placeholder="Ej: google.com"><div class="flex space-x-2 mt-3"><button onclick="copyDork('related-term', 'related:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('related-term', 'related:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-                    
-                    <!-- Card: cache: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>cache:</code> 📜</h3>
-                        <p class="text-gray-400 mb-4">Muestra la versión de una página guardada en la caché de Google, útil si el sitio está caído.</p>
-                        <p class="font-semibold text-emerald-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Ver una versión antigua de una página que ha sido modificada o eliminada: `cache:sitio-vulnerable.com`</p>
-                        <div class="generator">
-                            <input type="text" id="cache-term" class="w-full p-2 rounded input-field" placeholder="Ej: elcomercio.pe">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('cache-term', 'cache:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('cache-term', 'cache:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>cache:</code> 📜</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Es el equivalente digital a solicitar una copia de archivo o de un expediente antiguo. Le muestra una "fotografía" de una página web tal como Google la vio en el pasado. Es invaluable para ver información que ha sido eliminada o modificada, una especie de "memoria" de la web.</p>
+                            <p class="font-semibold text-emerald-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Una empresa elimina de su web una declaración comprometedora. `cache:empresa.com/declaracion` podría mostrar la versión original antes de que fuera borrada.</p>
+                            <input type="text" id="cache-term" class="w-full p-2 rounded input-field" placeholder="Ej: elcomercio.pe"><div class="flex space-x-2 mt-3"><button onclick="copyDork('cache-term', 'cache:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('cache-term', 'cache:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </section>
             
              <!-- Categoría: Almacenamiento en la Nube -->
             <section>
-                <h2 class="text-3xl font-bold mb-6 border-l-4 border-sky-500 pl-4">☁️ Búsqueda en Almacenamiento en la Nube</h2>
-                <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
-                    <!-- Card: site:drive.google.com -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>site:drive.google.com</code> 🚀</h3>
-                        <p class="text-gray-400 mb-4">Filtra la búsqueda exclusivamente a archivos compartidos públicamente en Google Drive. Revela información que se creía privada.</p>
-                        <p class="font-semibold text-sky-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Encontrar hojas de cálculo con información de contacto o credenciales compartidas por error: `site:drive.google.com "datos de clientes" filetype:xlsx`</p>
-                        <div class="generator">
-                             <input type="text" id="drive-term" class="w-full p-2 rounded input-field" placeholder="Ej: contraseñas OR passwords">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('drive-term', 'drive', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('drive-term', 'drive')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                <h2 class="text-3xl font-bold mb-6 border-l-4 border-sky-500 pl-4">☁️ Búsqueda en Archivos Públicos en la Nube</h2>
+                 <div class="space-y-4">
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>site:drive.google.com</code> 🚀</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Esto es el equivalente a descubrir que el almacén de archivos de la contraparte, que se suponía privado, tiene la puerta abierta al público. Permite buscar dentro de todos los documentos, hojas de cálculo y presentaciones que los usuarios de Google Drive han configurado (a menudo por error) como públicos. Es una de las fuentes más potentes para descubrir fugas de información.</p>
+                            <p class="font-semibold text-sky-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Encontrar una lista de clientes con datos de contacto que un empleado subió y compartió públicamente sin darse cuenta: `site:drive.google.com "lista de clientes" filetype:xlsx`</p>
+                            <input type="text" id="drive-term" class="w-full p-2 rounded input-field" placeholder="Ej: contraseñas OR passwords"><div class="flex space-x-2 mt-3"><button onclick="copyDork('drive-term', 'drive', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('drive-term', 'drive')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
+                    </details>
                 </div>
             </section>
 
             <!-- Categoría: Operadores de Información Específica -->
             <section>
                 <h2 class="text-3xl font-bold mb-6 border-l-4 border-purple-500 pl-4">💡 Operadores de Información Específica</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Card: define: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>define:</code> 📖</h3>
-                        <p class="text-gray-400 mb-4">Proporciona la definición de una palabra directamente en los resultados de búsqueda.</p>
-                        <p class="font-semibold text-purple-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Obtener rápidamente la definición de un término técnico de ciberseguridad: `define:zero-day`</p>
-                        <div class="generator">
-                            <input type="text" id="define-term" class="w-full p-2 rounded input-field" placeholder="Ej: phishing">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('define-term', 'define:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('define-term', 'define:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                <div class="space-y-4">
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>define:</code> 📖</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirve (Analogía Legal):</strong> Un diccionario jurídico instantáneo. Le da la definición de un término técnico o legal directamente, sin tener que navegar por varias páginas. Eficiencia pura.</p>
+                            <p class="font-semibold text-purple-300">Ejemplo de Caso Real:</p><p class="text-sm text-gray-400 mb-4">Aclarar rápidamente un concepto antes de una reunión: `define:habeas corpus`</p>
+                            <input type="text" id="define-term" class="w-full p-2 rounded input-field" placeholder="Ej: phishing"><div class="flex space-x-2 mt-3"><button onclick="copyDork('define-term', 'define:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button><button onclick="searchDork('define-term', 'define:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button></div>
                         </div>
-                    </div>
-
-                    <!-- Card: weather: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>weather:</code> 🌦️</h3>
-                        <p class="text-gray-400 mb-4">Muestra el pronóstico del tiempo para una ubicación específica.</p>
-                        <p class="font-semibold text-purple-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Obtener el clima de una ciudad durante la planificación de un viaje: `weather:Cusco`</p>
-                        <div class="generator">
-                            <input type="text" id="weather-term" class="w-full p-2 rounded input-field" placeholder="Ej: Lima">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('weather-term', 'weather:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('weather-term', 'weather:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
+                    </details>
+                    <!-- El resto de operadores específicos como weather, stocks y map son utilitarios y no requieren una analogía legal profunda, por lo que se mantienen concisos. -->
+                    <details class="group bg-gray-800 rounded-lg shadow-lg operator-card overflow-hidden">
+                        <summary class="text-xl font-semibold p-6 cursor-pointer flex justify-between items-center"><span><code>weather:</code> 🌦️, <code>stocks:</code> 📈, <code>map:</code> 🗺️</span><svg class="w-5 h-5 text-gray-400 transition-transform duration-300 transform group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary>
+                        <div class="px-6 pb-6 border-t border-gray-700 pt-4">
+                            <p class="text-gray-400 mb-4"><strong>Para qué sirven:</strong> Son herramientas de consulta rápida para logística e información general. Útiles para verificar la ubicación de un juzgado (`map:`), las acciones de una empresa (`stocks:`), o el clima de la ciudad a la que debe viajar para una diligencia (`weather:`).</p>
                         </div>
-                    </div>
-                    
-                     <!-- Card: stocks: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>stocks:</code> 📈</h3>
-                        <p class="text-gray-400 mb-4">Muestra información bursátil para un símbolo de acción (ticker).</p>
-                        <p class="font-semibold text-purple-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Seguir el rendimiento de las acciones de una empresa de tecnología: `stocks:GOOGL`</p>
-                        <div class="generator">
-                            <input type="text" id="stocks-term" class="w-full p-2 rounded input-field" placeholder="Ej: AMZN">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('stocks-term', 'stocks:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('stocks-term', 'stocks:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                     <!-- Card: map: -->
-                    <div class="operator-card bg-gray-800 rounded-lg p-6 shadow-lg">
-                        <h3 class="text-xl font-semibold mb-2 flex items-center"><code>map:</code> 🗺️</h3>
-                        <p class="text-gray-400 mb-4">Muestra resultados de mapa para una búsqueda de ubicación.</p>
-                        <p class="font-semibold text-purple-300">Caso de Uso Real:</p>
-                        <p class="text-sm text-gray-400 mb-4">Localizar rápidamente una dirección: `map:Palacio de Gobierno del Perú`</p>
-                        <div class="generator">
-                            <input type="text" id="map-term" class="w-full p-2 rounded input-field" placeholder="Ej: Plaza de Armas, Lima">
-                            <div class="flex space-x-2 mt-3">
-                                <button onclick="copyDork('map-term', 'map:', this)" class="w-1/2 p-2 rounded bg-indigo-600 text-white font-semibold btn btn-copy">Copiar</button>
-                                <button onclick="searchDork('map-term', 'map:')" class="w-1/2 p-2 rounded bg-green-500 text-white font-semibold btn btn-search">Buscar en Google</button>
-                            </div>
-                        </div>
-                    </div>
+                    </details>
                 </div>
             </section>
 
@@ -394,9 +282,9 @@
 
         <!-- Footer / Disclaimer -->
         <footer class="text-center mt-16 pt-8 border-t border-gray-700">
-            <h3 class="text-xl font-bold text-amber-400 mb-2">⚠️ Uso Ético y Responsable</h3>
+            <h3 class="text-xl font-bold text-amber-400 mb-2">⚠️ Uso Ético y Responsable (Aviso Legal)</h3>
             <p class="text-gray-400 max-w-3xl mx-auto">
-                Esta guía es una herramienta educativa. El uso de Google Dorking para acceder a sistemas o información sin autorización explícita es ilegal y no ético. La diferencia entre un profesional de la seguridad y un delincuente no es la herramienta, sino el permiso y la intención. Actúe siempre con responsabilidad.
+                Esta guía es una herramienta educativa con fines de investigación y defensa. El uso de estas técnicas para acceder a sistemas, documentos o información sin la debida autorización constituye una violación de la privacidad y puede tipificar como delito informático (Ley N° 30096 en Perú). La diferencia entre un investigador y un delincuente radica en el permiso y la legalidad de sus actos. <strong>Encontrar una puerta abierta (información pública) es investigación; cruzarla sin permiso puede ser un ilícito.</strong> Actúe siempre dentro del marco de la ley.
             </p>
         </footer>
     </div>
@@ -420,12 +308,11 @@
                     dork = `${operator}${inputElement.value}`;
             }
 
-            if (!inputElement.value) {
+            if (!inputElement.value.trim()) {
                 alert("Por favor, ingrese un término de búsqueda.");
                 return;
             }
 
-            // Usamos un textarea temporal para copiar
             const textarea = document.createElement('textarea');
             textarea.value = dork;
             document.body.appendChild(textarea);
@@ -463,16 +350,10 @@
                     dork = `${operator}${inputElement.value}`;
             }
 
-            if (!inputElement.value && operator !== 'asis' && operator !== 'quotes' && operator !== 'drive') {
+            if (!inputElement.value.trim()) {
                 alert("Por favor, ingrese un término de búsqueda.");
                 return;
-            } else if (!inputElement.value && (operator === 'asis' || operator === 'quotes' || operator === 'drive')) {
-                 if (inputElement.value.trim() === "") {
-                    alert("Por favor, ingrese un término de búsqueda.");
-                    return;
-                 }
             }
-
 
             const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(dork)}`;
             window.open(searchUrl, '_blank');
@@ -481,6 +362,9 @@
 
 </body>
 </html>
+
+
+
 
 
 
